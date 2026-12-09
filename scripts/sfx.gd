@@ -25,6 +25,7 @@ func _ready() -> void:
 	for i in PLAYER_COUNT:
 		var player = AudioStreamPlayer.new()
 		add_child(player)
+		player.bus = "SFX" # one slider for all effects (Audio panel, bottom of the editor)
 		players.append(player)
 
 func play(sound: String, volume_db := 0.0) -> AudioStreamPlayer:
