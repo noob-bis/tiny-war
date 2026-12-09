@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/intro.gd" id="1_4bx60"]
+[ext_resource type="Texture2D" path="res://assets/Intro/team_logo.png" id="2_i2l1n"]
+[ext_resource type="FontFile" path="res://assets/Font/MedievalSharp-Regular.ttf" id="3_wfs7u"]
+
+[node name="Intro" type="Control" unique_id=707867782]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_4bx60")
+pictures = Array[Texture2D]([ExtResource("2_i2l1n")])
+
+[node name="Background" type="ColorRect" parent="." unique_id=488750969]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.12, 0.16, 0.24, 1)
+
+[node name="Picture" type="TextureRect" parent="." unique_id=566258266]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -300.0
+offset_right = 240.0
+offset_bottom = 180.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Hint" type="Label" parent="." unique_id=280805824]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = -90.0
+theme_override_fonts/font = ExtResource("3_wfs7u")
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+text = "Click to start"
+horizontal_alignment = 1
