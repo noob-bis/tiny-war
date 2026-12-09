@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://x1fc2wpu55e6"]
+
+[ext_resource type="Texture2D" uid="uid://bt2j72rseokun" path="res://assets/Terrain/Decorations/Clouds/Clouds_01.png" id="1_2kyfr"]
+[ext_resource type="Script" uid="uid://cm78i2xmmvjdt" path="res://scripts/cloud.gd" id="2_n1qj5"]
+
+[node name="Cloud" type="Sprite2D" unique_id=1018582939]
+texture = ExtResource("1_2kyfr")
+script = ExtResource("2_n1qj5")
