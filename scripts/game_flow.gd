@@ -97,6 +97,7 @@ const FLAG_PICTURES = {
 	2: preload("res://assets/UI Elements/Flag/flag_red.png"),}
 const FOAM_SCENE = preload("res://scenes/foam.tscn")
 const FLAG_TOP_CUT = 14 # pixels of water taken off the top of the pond
+const FLAG_BOTTOM_ADD = 10 # pixels of water added at the bottom of the pond
 const FLAG_WATER = preload("res://assets/Terrain/Tileset/Water Background color.png")
 const FLAG_SHORE = preload("res://assets/Terrain/Tileset/Tilemap_color3.png") # same grass as the Ground layer
 const FLAG_STONE = preload("res://assets/Decor Frames/water_rocks_04.tres")
@@ -1005,10 +1006,16 @@ func draw_flag_zone() -> void:
 			if piece == Vector2(1, 2): # top shore comes down a bit, so the stones sit in the middle
 				draw_texture_rect_region(FLAG_SHORE, Rect2(where, Vector2(64, FLAG_TOP_CUT)), Rect2(Vector2(64, 64), Vector2(64, FLAG_TOP_CUT)))
 				where.y += FLAG_TOP_CUT
+			if piece == Vector2(1, 0): # bottom shore goes down a bit: more water at the bottom
+				where.y += FLAG_BOTTOM_ADD
 			draw_texture_rect_region(FLAG_SHORE, Rect2(where, size), Rect2(piece * 64, size))
 	# grass over the top of the side borders too, so the corners line up with the cut
 	for cell in [Vector2(-1, 0), Vector2(2, 0)]:
 		draw_texture_rect_region(FLAG_SHORE, Rect2(top_left + cell * 64, Vector2(64, FLAG_TOP_CUT)), Rect2(Vector2(64, 64), Vector2(64, FLAG_TOP_CUT)))
+	# the side borders go down with the bottom shore (only the border part of the piece)
+	var below = top_left + Vector2(0, 128)
+	draw_texture_rect_region(FLAG_SHORE, Rect2(below + Vector2(-16, 0), Vector2(16, FLAG_BOTTOM_ADD)), Rect2(Vector2(2 * 64 + 48, 96), Vector2(16, FLAG_BOTTOM_ADD)))
+	draw_texture_rect_region(FLAG_SHORE, Rect2(below + Vector2(128, 0), Vector2(16, FLAG_BOTTOM_ADD)), Rect2(Vector2(0, 96), Vector2(16, FLAG_BOTTOM_ADD)))
 	if flag_pole:
 		flag_pole.texture = FLAG_PICTURES[flag_holder()]
 
@@ -1031,6 +1038,10 @@ func make_flag_pond() -> void:
 			Vector2(-1, 0), Vector2(-1, 1), Vector2(2, 0), Vector2(2, 1)]:
 		var foam = FOAM_SCENE.instantiate()
 		foam.position = t + cell * 64 + Vector2(32, 32)
+		if cell.y == -1:
+			foam.position.y += FLAG_TOP_CUT # follows the shore that came down
+		elif cell.y == 2:
+			foam.position.y += FLAG_BOTTOM_ADD
 		pond.add_child(foam)
 
 func make_flag_pool() -> void:
