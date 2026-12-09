@@ -2054,6 +2054,7 @@ script = ExtResource("12_qru5d")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2023630667]
 
 [node name="EndturnButton" type="Button" parent="CanvasLayer" unique_id=1908158298]
+mouse_default_cursor_shape = 2
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
@@ -2086,6 +2087,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_f8akh")
 horizontal_alignment = 1
 
 [node name="PlayAgainButton" type="Button" parent="CanvasLayer/WinnerLabel" unique_id=218463341]
+mouse_default_cursor_shape = 2
 visible = false
 layout_mode = 0
 offset_left = 130.0
@@ -2168,16 +2170,19 @@ theme_override_constants/separation = 10
 alignment = 1
 
 [node name="melee" type="Button" parent="CanvasLayer/Picker" unique_id=1163362514]
+mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(116, 56)
 layout_mode = 2
 expand_icon = true
 
 [node name="ranged" type="Button" parent="CanvasLayer/Picker" unique_id=415251813]
+mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(116, 56)
 layout_mode = 2
 expand_icon = true
 
 [node name="tank" type="Button" parent="CanvasLayer/Picker" unique_id=1908089873]
+mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(116, 56)
 layout_mode = 2
 expand_icon = true

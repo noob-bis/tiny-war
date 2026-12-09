@@ -1011,3 +1011,9 @@ func show_action_icons(unit: Dictionary, unit_pos: Vector2) -> void:
 	action_icons.position.y = unit_info.position.y - action_icons.size.y - 2 # on top of the HP box
 	if action_icons.position.y < 0:
 		action_icons.position.y = unit_info.position.y + unit_info.size.y + 2 # top row: under the HP box
+
+func is_my_unit(tile: Vector2i) -> bool:
+	for unit in units:
+		if unit["position"] == tile and unit["player"] == TurnManager.current_player:
+			return true
+	return false
