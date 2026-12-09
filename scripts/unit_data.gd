@@ -8,4 +8,6 @@ const UNIT_STATS = {
 
 # to get units data
 func get_stats(unit_type: String) -> Dictionary:
+	if not UNIT_STATS.has(unit_type):
+		push_error("Unknown unit type: " + unit_type) # a typo shows in the Output panel instead of failing silently
 	return UNIT_STATS.get(unit_type, {}) # get() will look up unit_type, it nothing match, it return {} ~ empty Dic as fallback (because our return type is a Dictionary)
