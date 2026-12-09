@@ -911,7 +911,7 @@ text = "WAR"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1916726432]
 stream = ExtResource("17_j7ex8")
-volume_db = -10.677
+bus = &"Music"
 autoplay = true
 
 [connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]

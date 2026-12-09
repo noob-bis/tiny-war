@@ -2263,7 +2263,7 @@ zoom = Vector2(0.75, 0.75)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=91146977]
 stream = ExtResource("18_62sy1")
-volume_db = -5.851
+bus = &"Music"
 autoplay = true
 
 [node name="Clouds" type="Node2D" parent="." unique_id=418998712]
