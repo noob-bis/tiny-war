@@ -95,6 +95,8 @@ const FLAG_PICTURES = {
 	0: preload("res://assets/UI Elements/Flag/flag_white.png"),
 	1: preload("res://assets/UI Elements/Flag/flag_blue.png"),
 	2: preload("res://assets/UI Elements/Flag/flag_red.png"),}
+const FOAM_SCENE = preload("res://scenes/foam.tscn")
+const FLAG_TOP_CUT = 14 # pixels of water taken off the top of the pond
 const FLAG_WATER = preload("res://assets/Terrain/Tileset/Water Background color.png")
 const FLAG_SHORE = preload("res://assets/Terrain/Tileset/Tilemap_color3.png") # same grass as the Ground layer
 const FLAG_STONE = preload("res://assets/Decor Frames/water_rocks_04.tres")
@@ -987,13 +989,10 @@ func pay_flag(player: int) -> void:
 	show_message("Flag held: +%d coins, enemy base -%d" % [FLAG_COINS, FLAG_DAMAGE])
 
 func draw_flag_zone() -> void:
-	# a small pond on the 4 flag tiles; the grass around it gets the shore pieces of
-	# the tileset (the light border faces the water, like the island edges)
+	# grass around the pond: the shore pieces of the tileset (the light border faces
+	# the water, like the island edges). The water itself is the pond node under this.
 	var top_left = GridUtils.cell_to_pixel(FLAG_TILES[0])
 	var size = Vector2(64, 64)
-	# water under the pond and under the 8 shore tiles (shows through the border)
-	draw_texture_rect(FLAG_WATER, Rect2(top_left - Vector2(0, 64), Vector2(128, 256)), true)
-	draw_texture_rect(FLAG_WATER, Rect2(top_left - Vector2(64, 0), Vector2(256, 128)), true)
 	# shore piece in the tileset (x, y) -> where it goes, next to the pond
 	var shore = {
 		Vector2(1, 2): [Vector2(0, -1), Vector2(1, -1)], # grass above, border at the bottom
@@ -1002,11 +1001,40 @@ func draw_flag_zone() -> void:
 		Vector2(0, 1): [Vector2(2, 0), Vector2(2, 1)],} # grass on the right, border on the left
 	for piece in shore:
 		for cell in shore[piece]:
-			draw_texture_rect_region(FLAG_SHORE, Rect2(top_left + cell * 64, size), Rect2(piece * 64, size))
+			var where = top_left + cell * 64
+			if piece == Vector2(1, 2): # top shore comes down a bit, so the stones sit in the middle
+				draw_texture_rect_region(FLAG_SHORE, Rect2(where, Vector2(64, FLAG_TOP_CUT)), Rect2(Vector2(64, 64), Vector2(64, FLAG_TOP_CUT)))
+				where.y += FLAG_TOP_CUT
+			draw_texture_rect_region(FLAG_SHORE, Rect2(where, size), Rect2(piece * 64, size))
+	# grass over the top of the side borders too, so the corners line up with the cut
+	for cell in [Vector2(-1, 0), Vector2(2, 0)]:
+		draw_texture_rect_region(FLAG_SHORE, Rect2(top_left + cell * 64, Vector2(64, FLAG_TOP_CUT)), Rect2(Vector2(64, 64), Vector2(64, FLAG_TOP_CUT)))
 	if flag_pole:
 		flag_pole.texture = FLAG_PICTURES[flag_holder()]
 
+func make_flag_pond() -> void:
+	# the water: a plus shape (the pond + the shore tiles around it), drawn under the
+	# shore pieces. It clips its children, so the foam only shows inside the water.
+	var t = GridUtils.cell_to_pixel(FLAG_TILES[0])
+	var pond = Polygon2D.new()
+	pond.polygon = PackedVector2Array([
+		t + Vector2(0, -64), t + Vector2(128, -64), t + Vector2(128, 0), t + Vector2(192, 0),
+		t + Vector2(192, 128), t + Vector2(128, 128), t + Vector2(128, 192), t + Vector2(0, 192),
+		t + Vector2(0, 128), t + Vector2(-64, 128), t + Vector2(-64, 0), t + Vector2(0, 0)])
+	pond.texture = FLAG_WATER
+	pond.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	pond.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	pond.show_behind_parent = true # under the shore pieces drawn in draw_flag_zone()
+	add_child(pond)
+	# moving foam along the shore, like around the island
+	for cell in [Vector2(0, -1), Vector2(1, -1), Vector2(0, 2), Vector2(1, 2),
+			Vector2(-1, 0), Vector2(-1, 1), Vector2(2, 0), Vector2(2, 1)]:
+		var foam = FOAM_SCENE.instantiate()
+		foam.position = t + cell * 64 + Vector2(32, 32)
+		pond.add_child(foam)
+
 func make_flag_pool() -> void:
+	make_flag_pond()
 	# a stone on each flag tile, under the feet of a unit standing there,
 	# and the flag on a small stone in the middle
 	for cell in FLAG_TILES:
