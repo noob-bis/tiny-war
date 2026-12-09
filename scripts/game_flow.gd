@@ -22,7 +22,6 @@ const DONE_TINT = Color(0.5, 0.5, 0.5)
 const PROJECTILE_SCENE = preload("res://scenes/projectile.tscn")
 const ARROW_SCENE = preload("res://scenes/arrow.tscn")
 const HARPOON_SCENE = preload("res://scenes/harpoon.tscn")
-
 const BUTTON_THEMES = {
 	1: preload("res://assets/ui_blue.tres"),
 	2: preload("res://assets/ui_red.tres"),}
@@ -32,8 +31,7 @@ const AVATARS = {
 	"1_tank": preload("res://assets/UI Elements/UI Elements/Human Avatars/Avatars_01.png"),
 	"2_melee": preload("res://assets/Units/Red/Melee/Skull_Avatar.png"),
 	"2_ranged": preload("res://assets/Units/Red/Ranged/Harpoon Shark_Avatar.png"),
-	"2_tank": preload("res://assets/Units/Red/Tank/Minotaur_Avatar.png"),
-}
+	"2_tank": preload("res://assets/Units/Red/Tank/Minotaur_Avatar.png"),}
 const COIN_ICON_PATH = "res://assets/UI Elements/UI Elements/Icons/Icon_03.png"
 const INACTIVE_TINT = Color(0.6, 0.6, 0.6)
 const RIBBON_TEXTURES = {
@@ -76,19 +74,17 @@ const OBSTACLE_FRAME_MS = 150 # a new bush frame every 0.15 s
 @export var red_base_drop = 13
 const BASE_FRAME_MS = 100
 
-
 @export_group("Obstacles")
 # obstacle 1 gets the 1st picture, obstacle 2 the 2nd... and it starts again after the last one.
 # size and shift go with the picture at the same number (missing = 80x80, no shift)
 @export var obstacle_pictures: Array[Texture2D] = [
 	preload("res://assets/Terrain/Decorations/Rocks/Rock4.png"),
-	preload("res://assets/Terrain/Decorations/Bushes/Bushe3.png"),
+	preload("res://assets/Terrain/Decorations/Bushes/Bushe1.png"),
 	preload("res://assets/Terrain/Decorations/Rocks/Rock2.png"),
-	preload("res://assets/Terrain/Decorations/Bushes/Bushe3.png"),]
+	preload("res://assets/Terrain/Decorations/Bushes/Bushe2.png"),]
 @export var obstacle_sizes: Array[Vector2] = [Vector2(80, 80), Vector2(116, 116), Vector2(80, 80), Vector2(116, 116)]
 @export var obstacle_shifts: Array[Vector2] = [Vector2(0, 0), Vector2(0, 8), Vector2(0, 0), Vector2(0, 8)]
 @export_group("")
-
 
 var selected_unit_index = -1
 var selected_deploy_type := "melee";
@@ -100,8 +96,6 @@ var base_effects: Dictionary = {}
 var obstacle_sprites: Array = []
 var base_sprites: Dictionary = {}
 var match_ready := false
-
-
 
 @onready var mouse_input = $"../MouseInput"
 @onready var player_economy = $"../PlayerEconomy"
@@ -121,7 +115,6 @@ var match_ready := false
 @onready var music = $"../Music"
 @onready var play_again_button = $"../CanvasLayer/WinnerLabel/PlayAgainButton"
 
-
 # METHODS
 func _process(_delta: float) -> void:
 	for i in obstacle_sprites.size():
@@ -136,7 +129,6 @@ func _process(_delta: float) -> void:
 	for player in base_sprites:
 		var base = base_sprites[player]
 		base.frame = (Time.get_ticks_msec() / BASE_FRAME_MS) % base.hframes
-
 
 func _ready() -> void:
 	z_index = 10
@@ -184,7 +176,6 @@ func _ready() -> void:
 	red_base.damage_state_changed.connect(_on_base_state_changed)
 	
 	coin_flip()
-
 
 func _draw() -> void:
 		
@@ -755,10 +746,8 @@ func strike(attacker: Dictionary, target_tile: Vector2i) -> float:
 	var frames = sprite.sprite_frames
 	var hit_time = frames.get_frame_count("attack") / frames.get_animation_speed("attack") * HIT_POINT
 	if attacker["type"] == "ranged":
+		# the arrow (or harpoon) leaves at the hit point and still has to fly
 		get_tree().create_timer(hit_time).timeout.connect(shoot.bind(attacker["position"], target_tile, attacker["player"]))
-
-		# the arrow leaves at the hit point and still has to fly
-		get_tree().create_timer(hit_time).timeout.connect(shoot.bind(attacker["position"], target_tile))
 		var distance = (GridUtils.cell_to_pixel(target_tile) - GridUtils.cell_to_pixel(attacker["position"])).length()
 		hit_time += distance / ARROW_SPEED
 	return hit_time
@@ -856,7 +845,6 @@ func coin_flip() -> void:
 	TurnManager.start_match(first)
 	match_ready = true
 
-# Starts a new match on a fresh map (new coin flip, coins, bases, turns).
 func _on_play_again() -> void:
 	Sfx.play("click")
 	TurnManager.reset() # the autoload is not reloaded with the scene, so reset it by hand
