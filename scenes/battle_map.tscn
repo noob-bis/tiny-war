@@ -64,6 +64,10 @@
 [ext_resource type="Texture2D" uid="uid://b7y73ukft382f" path="res://assets/Terrain/Decorations/Clouds/Clouds_04.png" id="62_s8q5j"]
 [ext_resource type="Texture2D" uid="uid://bfshb0nvungc4" path="res://assets/Terrain/Decorations/Clouds/Clouds_05.png" id="63_2nqbr"]
 [ext_resource type="Texture2D" uid="uid://cdgngqmmpd8kp" path="res://assets/Terrain/Decorations/Clouds/Clouds_06.png" id="64_2nqbr"]
+[ext_resource type="Texture2D" uid="uid://cawvwbq4cai88" path="res://assets/UI Elements/UI Elements/Icons/Icon_05.png" id="icon_attack"]
+[ext_resource type="Texture2D" uid="uid://bwfiiptpuves" path="res://assets/UI Elements/UI Elements/Icons/Icon_07.png" id="icon_move"]
+[ext_resource type="PackedScene" path="res://scenes/popup.tscn" id="popup_scene"]
+[ext_resource type="Theme" path="res://assets/ui_blue.tres" id="ui_blue_theme"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7eff0"]
 texture = ExtResource("1_ijbqd")
@@ -2052,6 +2056,7 @@ script = ExtResource("12_qru5d")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2023630667]
 
 [node name="EndturnButton" type="Button" parent="CanvasLayer" unique_id=1908158298]
+mouse_default_cursor_shape = 2
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
@@ -2084,6 +2089,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_f8akh")
 horizontal_alignment = 1
 
 [node name="PlayAgainButton" type="Button" parent="CanvasLayer/WinnerLabel" unique_id=218463341]
+mouse_default_cursor_shape = 2
 visible = false
 layout_mode = 0
 offset_left = 130.0
@@ -2166,16 +2172,19 @@ theme_override_constants/separation = 10
 alignment = 1
 
 [node name="melee" type="Button" parent="CanvasLayer/Picker" unique_id=1163362514]
+mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(116, 56)
 layout_mode = 2
 expand_icon = true
 
 [node name="ranged" type="Button" parent="CanvasLayer/Picker" unique_id=415251813]
+mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(116, 56)
 layout_mode = 2
 expand_icon = true
 
 [node name="tank" type="Button" parent="CanvasLayer/Picker" unique_id=1908089873]
+mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(116, 56)
 layout_mode = 2
 expand_icon = true
@@ -2231,6 +2240,29 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_4lnce")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ActionIcons" type="HBoxContainer" parent="CanvasLayer"]
+visible = false
+offset_right = 66.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Attack" type="TextureRect" parent="CanvasLayer/ActionIcons"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("icon_attack")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Move" type="TextureRect" parent="CanvasLayer/ActionIcons"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("icon_move")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="TurnBanner" type="TextureRect" parent="CanvasLayer" unique_id=880453023]
 anchors_preset = 5
 anchor_left = 0.5
@@ -2257,13 +2289,46 @@ theme_override_font_sizes/font_size = 17
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="HelpButton" type="Button" parent="CanvasLayer"]
+mouse_default_cursor_shape = 2
+offset_left = 1206.0
+offset_top = 14.0
+offset_right = 1262.0
+offset_bottom = 70.0
+theme = ExtResource("ui_blue_theme")
+theme_override_font_sizes/font_size = 30
+text = "?"
+
+[node name="HowToPlay" parent="CanvasLayer" instance=ExtResource("popup_scene")]
+title = "How to play"
+body = "[b]Goal[/b]
+Destroy the enemy base. After 40 turns, the player with more base HP wins.
+
+[b]Your turn[/b]
+1. You get coins at the start of every turn (more every 5 turns).
+2. Deploy units on the green tiles next to your base. Melee 100, Ranged 120, Tank 150 coins. Up to 6 units.
+3. Click a unit. Blue tiles = it can move there. Red = it can attack.
+4. Each unit moves once and attacks once per turn. The sword and arrow over a selected unit show what it can still do. A new unit waits until your next turn.
+5. Click End Turn when you are done.
+
+[b]Units[/b]
+Melee beats Ranged. Ranged beats Tank. Tank beats Melee.
+
+[b]Flag zone[/b]
+Hold the 4 middle tiles alone at the start of your turn: +40 coins and the enemy base loses 15 HP.
+If both players are inside, only a Tank can hold it.
+Your HUD shows a gold [b]Flag +40 / -15[/b] while you hold it. [b]Flag tied[/b] = nobody gets it.
+
+[b]Bases[/b]
+A base hits any enemy that ends its turn next to it for 10 HP."
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2102143485]
 position = Vector2(576, 248)
 zoom = Vector2(0.75, 0.75)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=91146977]
 stream = ExtResource("18_62sy1")
-volume_db = -5.851
+bus = &"Music"
 autoplay = true
 
 [node name="Clouds" type="Node2D" parent="." unique_id=418998712]
@@ -2433,3 +2498,4 @@ flip_h = true
 drift = Vector2(20, 60)
 
 [connection signal="pressed" from="CanvasLayer/EndturnButton" to="GameFlow" method="end_turn"]
+[connection signal="pressed" from="CanvasLayer/HelpButton" to="CanvasLayer/HowToPlay" method="open"]
