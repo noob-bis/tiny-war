@@ -86,6 +86,20 @@ const BASE_FRAME_MS = 100
 @export var obstacle_shifts: Array[Vector2] = [Vector2(0, 0), Vector2(0, 8), Vector2(0, 0), Vector2(0, 8)]
 @export_group("")
 
+# flag zone (Change Request 3)
+const FLAG_TILES = [Vector2i(5, 3), Vector2i(6, 3), Vector2i(5, 4), Vector2i(6, 4)]
+const FLAG_COINS = 40
+const FLAG_DAMAGE = 15
+const SECOND_PLAYER_BONUS = 30
+const FLAG_TOWERS = {
+	0: preload("res://assets/Buildings/Yellow Buildings/Tower.png"),
+	1: preload("res://assets/Buildings/Blue Buildings/Tower.png"),
+	2: preload("res://assets/Buildings/Red Buildings/Tower.png"),}
+const FLAG_GROUND = preload("res://assets/Terrain/Tileset/Tilemap_color4.png")
+# FLAG_TILES order: top-left, top-right, bottom-left, bottom-right -> the matching corner pieces
+const FLAG_PATCH_PIECES = [Vector2(0, 0), Vector2(2, 0), Vector2(0, 2), Vector2(2, 2)]
+const FLAG_COLORS = {0: Color(1.0, 0.85, 0.2), 1: Color(0.3, 0.55, 1.0), 2: Color(1.0, 0.3, 0.3)}
+
 var selected_unit_index = -1
 var selected_deploy_type := "melee";
 var units: Array = []
@@ -96,6 +110,7 @@ var base_effects: Dictionary = {}
 var obstacle_sprites: Array = []
 var base_sprites: Dictionary = {}
 var match_ready := false
+var flag_tower: Sprite2D
 
 @onready var mouse_input = $"../MouseInput"
 @onready var player_economy = $"../PlayerEconomy"
@@ -136,6 +151,7 @@ func _ready() -> void:
 	mouse_input.place_unit.connect(_on_place_unit)
 	mouse_input.move_unit.connect(_on_move_unit)
 	mouse_input.attack_unit.connect(_on_attack_unit)
+	mouse_input.command.connect(_on_command)
 	
 	blue_base.base_destroyed.connect(_on_base_destroyed)
 	red_base.base_destroyed.connect(_on_base_destroyed)
@@ -148,6 +164,7 @@ func _ready() -> void:
 	position = grid.position
 	make_obstacles()
 	make_bases()
+	make_flag_tower()
 
 	play_again_button.pressed.connect(_on_play_again)
 
@@ -160,7 +177,7 @@ func _ready() -> void:
 
 
 	turn_counter.turn_limit_reached.connect(_on_turn_limit)
-	
+
 	for player in BASE_POSITIONS:
 		var base_bar = HP_BAR_SCENE.instantiate()
 		add_child(base_bar)
@@ -178,6 +195,7 @@ func _ready() -> void:
 	coin_flip()
 
 func _draw() -> void:
+	draw_flag_zone()
 		
 		
 	var marks = highlight_tiles()
@@ -237,8 +255,8 @@ func _on_place_unit(tile: Vector2i) -> void:
 				"type": selected_deploy_type,
 				"position": tile,
 				"hp": unit["hp"],
-				"acted": false,
-				"moved": false,
+				"acted": true, # a new unit waits until your next turn
+				"moved": true,
 				"bar": bar,
 				"sprite": make_sprite(current_player, selected_deploy_type, tile),
 			})
@@ -391,9 +409,9 @@ func _on_move_unit(tile: Vector2i) -> void:
 		mover["moved"] = true
 		walk(mover, path)
 
-
 		print("Move unit to ", tile)
-		selected_unit_index = -1
+		if TurnManager.get_current_phase() != "Command" or mover["acted"]:
+			selected_unit_index = -1
 		queue_redraw()
 
 func _on_phase_changed(player: int, phase: String) -> void:
@@ -406,14 +424,14 @@ func _on_phase_changed(player: int, phase: String) -> void:
 			if unit["player"] == player:
 				unit["acted"] = false
 				unit["moved"] = false
+		pay_flag(player)
 
 	if phase == "End":
 		apply_base_damage(player)
 	
 	if phase == "Income" or phase == "End":
 		TurnManager.advance_phase()
-	elif (phase == "Move" or phase == "Act") and count_total_units(player) == 0:
-		TurnManager.advance_phase()
+
 
 func count_total_units(player: int) -> int:
 	var count = 0
@@ -550,7 +568,21 @@ func highlight_tiles() -> Dictionary:
 		return result
 	var player = TurnManager.current_player
 	var phase = TurnManager.get_current_phase()
-	if phase == "Deploy":
+	if phase == "Command":
+		if selected_unit_index == -1:
+			var taken = occupied_tiles()
+			for tile in base_deploy_tiles(player):
+				if tile not in taken:
+					result[tile] = HIGHLIGHT_DEPLOY
+		else:
+			var unit = units[selected_unit_index]
+			if not unit["moved"]:
+				for tile in reachable_tiles(unit):
+					result[tile] = HIGHLIGHT_MOVE
+			if not unit["acted"]:
+				for tile in attack_targets(unit):
+					result[tile] = HIGHLIGHT_ATTACK
+	elif phase == "Deploy":
 		var taken = occupied_tiles()
 		for tile in base_deploy_tiles(player):
 			if tile not in taken:
@@ -607,6 +639,8 @@ func is_done(unit: Dictionary) -> bool:
 	if unit["player"] != TurnManager.current_player:
 		return false
 	var phase = TurnManager.get_current_phase()
+	if phase == "Command":
+		return unit["moved"] and unit["acted"]
 	return (phase == "Move" and unit["moved"]) or (phase == "Act" and unit["acted"])
 
 func shoot(from_tile: Vector2i, to_tile: Vector2i, player: int) -> void:
@@ -838,6 +872,8 @@ func coin_flip() -> void:
 	Sfx.play("coin")
 	await get_tree().create_timer(1.2).timeout
 	var first = randi_range(1, 2)
+	# the second player starts with a few extra coins (the first player reaches the flag first)
+	player_economy.add_coins(3 - first, SECOND_PLAYER_BONUS)
 	winner_label.text = "Player %d goes first!" % first
 	Sfx.play("coin")
 	await get_tree().create_timer(1.5).timeout
@@ -849,3 +885,77 @@ func _on_play_again() -> void:
 	Sfx.play("click")
 	TurnManager.reset() # the autoload is not reloaded with the scene, so reset it by hand
 	get_tree().reload_current_scene()
+
+# ---------- Command phase and flag zone (Change Request 3) ----------
+
+func _on_command(tile: Vector2i) -> void:
+	# one click: select your unit, attack, move, or deploy
+	if game_over:
+		return
+	var player = TurnManager.current_player
+	for i in range(units.size()):
+		if units[i]["position"] == tile and units[i]["player"] == player:
+			selected_unit_index = i
+			queue_redraw()
+			return
+	if selected_unit_index != -1:
+		var unit = units[selected_unit_index]
+		if not unit["acted"] and tile in attack_targets(unit):
+			_on_attack_unit(tile)
+			return
+		if not unit["moved"] and tile in reachable_tiles(unit):
+			_on_move_unit(tile)
+			return
+		if tile in attack_targets(unit) or tile in reachable_tiles(unit):
+			show_message("This unit already acted")
+			return
+	if tile in base_deploy_tiles(player):
+		_on_place_unit(tile)
+		return
+	selected_unit_index = -1
+	queue_redraw()
+
+func flag_holder() -> int:
+	# 0 = nobody. Alone in the zone = yours. Both sides in it = nobody,
+	# unless only one side has a Tank there.
+	var inside = {1: false, 2: false}
+	var tank = {1: false, 2: false}
+	for unit in units:
+		if unit["position"] in FLAG_TILES:
+			inside[unit["player"]] = true
+			if unit["type"] == "tank":
+				tank[unit["player"]] = true
+	if inside[1] and not inside[2]:
+		return 1
+	if inside[2] and not inside[1]:
+		return 2
+	if inside[1] and inside[2] and tank[1] != tank[2]:
+		return 1 if tank[1] else 2
+	return 0
+
+func pay_flag(player: int) -> void:
+	# at the start of your turn: hold the flag = coins + damage to the enemy base
+	if game_over or flag_holder() != player:
+		return
+	player_economy.add_coins(player, FLAG_COINS)
+	var enemy_base = red_base if player == 1 else blue_base
+	enemy_base.take_damage(FLAG_DAMAGE)
+	show_message("Flag held: +%d coins, enemy base -%d" % [FLAG_COINS, FLAG_DAMAGE])
+
+func draw_flag_zone() -> void:
+	# a patch of dirt ground (the 4 corner pieces of the brown tileset) under the tower;
+	# the tower shows who holds the zone (yellow = nobody)
+	for i in FLAG_TILES.size():
+		var piece = FLAG_PATCH_PIECES[i] * 64
+		draw_texture_rect_region(FLAG_GROUND, Rect2(GridUtils.cell_to_pixel(FLAG_TILES[i]), Vector2(64, 64)), Rect2(piece, Vector2(64, 64)))
+	if flag_tower:
+		flag_tower.texture = FLAG_TOWERS[flag_holder()]
+
+func make_flag_tower() -> void:
+	# a small watchtower in the middle of the zone (64 x 128, half size)
+	flag_tower = Sprite2D.new()
+	flag_tower.texture = FLAG_TOWERS[0]
+	flag_tower.scale = Vector2(0.5, 0.5)
+	flag_tower.position = GridUtils.cell_to_pixel(FLAG_TILES[0]) + Vector2(64, 18) # stands on the middle of the 4 tiles
+	# drawn after the dirt patch; units are added later, so they stand in front of it
+	add_child(flag_tower)
