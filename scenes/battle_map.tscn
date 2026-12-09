@@ -57,15 +57,13 @@
 [ext_resource type="Texture2D" uid="uid://d01n5xrk7gukb" path="res://assets/Terrain/Decorations/Rocks/Rock2.png" id="29_0n10n"]
 [ext_resource type="Texture2D" uid="uid://cipglinncbpwt" path="res://assets/Terrain/Decorations/Rocks/Rock3.png" id="30_yh4ul"]
 [ext_resource type="Texture2D" uid="uid://cb52ckof8vywa" path="res://assets/Terrain/Decorations/Rocks/Rock4.png" id="31_mnwfi"]
-[ext_resource type="Texture2D" uid="uid://bt2j72rseokun" path="res://assets/Terrain/Decorations/Clouds/Clouds_01.png" id="46_548d6"]
 [ext_resource type="Texture2D" uid="uid://b22cn56p57egw" path="res://assets/Terrain/Decorations/Clouds/Clouds_02.png" id="47_aqsf3"]
-[ext_resource type="Texture2D" uid="uid://p006yi1kiajk" path="res://assets/Terrain/Decorations/Clouds/Clouds_03.png" id="48_7ldk2"]
-[ext_resource type="Texture2D" uid="uid://b7y73ukft382f" path="res://assets/Terrain/Decorations/Clouds/Clouds_04.png" id="49_j28t4"]
-[ext_resource type="Texture2D" uid="uid://bfshb0nvungc4" path="res://assets/Terrain/Decorations/Clouds/Clouds_05.png" id="50_mr46k"]
-[ext_resource type="Texture2D" uid="uid://cdgngqmmpd8kp" path="res://assets/Terrain/Decorations/Clouds/Clouds_06.png" id="51_4ydj4"]
-[ext_resource type="Texture2D" uid="uid://b7cqshqnr5nu1" path="res://assets/Terrain/Decorations/Clouds/Clouds_07.png" id="52_eyw40"]
-[ext_resource type="Texture2D" uid="uid://dkscjcc2tb1ej" path="res://assets/Terrain/Decorations/Clouds/Clouds_08.png" id="53_6k7qr"]
+[ext_resource type="PackedScene" uid="uid://x1fc2wpu55e6" path="res://scenes/cloud.tscn" id="59_yh4ul"]
 [ext_resource type="Theme" uid="uid://dg2eky8ug73o8" path="res://assets/ui_blue.tres" id="60_aqsf3"]
+[ext_resource type="Texture2D" uid="uid://p006yi1kiajk" path="res://assets/Terrain/Decorations/Clouds/Clouds_03.png" id="61_sbc3o"]
+[ext_resource type="Texture2D" uid="uid://b7y73ukft382f" path="res://assets/Terrain/Decorations/Clouds/Clouds_04.png" id="62_s8q5j"]
+[ext_resource type="Texture2D" uid="uid://bfshb0nvungc4" path="res://assets/Terrain/Decorations/Clouds/Clouds_05.png" id="63_2nqbr"]
+[ext_resource type="Texture2D" uid="uid://cdgngqmmpd8kp" path="res://assets/Terrain/Decorations/Clouds/Clouds_06.png" id="64_2nqbr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7eff0"]
 texture = ExtResource("1_ijbqd")
@@ -2039,38 +2037,6 @@ position = Vector2(253, -48)
 animation = &"tree4"
 frame_progress = 0.0
 
-[node name="Cloud" type="Sprite2D" parent="Decoration" unique_id=340483253]
-position = Vector2(72, 681)
-texture = ExtResource("46_548d6")
-
-[node name="Cloud2" type="Sprite2D" parent="Decoration" unique_id=381704956]
-position = Vector2(312, 650)
-texture = ExtResource("47_aqsf3")
-
-[node name="Cloud3" type="Sprite2D" parent="Decoration" unique_id=328047427]
-position = Vector2(461, 695)
-texture = ExtResource("48_7ldk2")
-
-[node name="Cloud4" type="Sprite2D" parent="Decoration" unique_id=243742300]
-position = Vector2(580, 673)
-texture = ExtResource("49_j28t4")
-
-[node name="Cloud5" type="Sprite2D" parent="Decoration" unique_id=219479221]
-position = Vector2(72, 681)
-texture = ExtResource("50_mr46k")
-
-[node name="Cloud6" type="Sprite2D" parent="Decoration" unique_id=2013618390]
-position = Vector2(756, 672)
-texture = ExtResource("51_4ydj4")
-
-[node name="Cloud7" type="Sprite2D" parent="Decoration" unique_id=573896885]
-position = Vector2(951, 692)
-texture = ExtResource("52_eyw40")
-
-[node name="Cloud8" type="Sprite2D" parent="Decoration" unique_id=1275465399]
-position = Vector2(1020, 661)
-texture = ExtResource("53_6k7qr")
-
 [node name="MouseInput" type="Node2D" parent="." unique_id=855416727]
 script = ExtResource("8_0xsog")
 
@@ -2299,5 +2265,171 @@ zoom = Vector2(0.75, 0.75)
 stream = ExtResource("18_62sy1")
 volume_db = -5.851
 autoplay = true
+
+[node name="Clouds" type="Node2D" parent="." unique_id=418998712]
+z_index = 12
+
+[node name="Cloud3" parent="Clouds" unique_id=1018582939 instance=ExtResource("59_yh4ul")]
+position = Vector2(-185, 20)
+texture = ExtResource("47_aqsf3")
+drift = Vector2(100, 30)
+speed = 5.0
+
+[node name="Cloud14" parent="Clouds" unique_id=1801615503 instance=ExtResource("59_yh4ul")]
+position = Vector2(1352, -82)
+texture = ExtResource("47_aqsf3")
+drift = Vector2(100, 30)
+speed = 5.0
+
+[node name="Cloud15" parent="Clouds" unique_id=285681267 instance=ExtResource("59_yh4ul")]
+position = Vector2(698, -190)
+texture = ExtResource("47_aqsf3")
+drift = Vector2(100, 30)
+speed = 5.0
+
+[node name="Cloud16" parent="Clouds" unique_id=1541987237 instance=ExtResource("59_yh4ul")]
+position = Vector2(386, -196)
+texture = ExtResource("47_aqsf3")
+drift = Vector2(100, 15)
+speed = 5.0
+
+[node name="Cloud21" parent="Clouds" unique_id=346389363 instance=ExtResource("59_yh4ul")]
+position = Vector2(537, 662)
+texture = ExtResource("47_aqsf3")
+drift = Vector2(100, 15)
+speed = 5.0
+
+[node name="Cloud22" parent="Clouds" unique_id=488830632 instance=ExtResource("59_yh4ul")]
+position = Vector2(674, 682)
+texture = ExtResource("47_aqsf3")
+flip_h = true
+drift = Vector2(100, 15)
+speed = 5.0
+
+[node name="Cloud" parent="Clouds" unique_id=841382112 instance=ExtResource("59_yh4ul")]
+position = Vector2(67, -153)
+speed = 5.0
+
+[node name="Cloud8" parent="Clouds" unique_id=259098219 instance=ExtResource("59_yh4ul")]
+position = Vector2(278, 689)
+drift = Vector2(100, 20)
+speed = 5.0
+
+[node name="Cloud26" parent="Clouds" unique_id=2122650200 instance=ExtResource("59_yh4ul")]
+position = Vector2(1116, -232)
+drift = Vector2(100, 20)
+speed = 5.0
+
+[node name="Cloud27" parent="Clouds" unique_id=420415164 instance=ExtResource("59_yh4ul")]
+position = Vector2(-172, -267)
+drift = Vector2(100, 20)
+speed = 5.0
+
+[node name="Cloud9" parent="Clouds" unique_id=1797616206 instance=ExtResource("59_yh4ul")]
+position = Vector2(887, 681)
+drift = Vector2(100, 20)
+speed = 5.0
+
+[node name="Cloud2" parent="Clouds" unique_id=964918130 instance=ExtResource("59_yh4ul")]
+position = Vector2(905, -159)
+flip_h = true
+speed = 5.0
+
+[node name="Cloud4" parent="Clouds" unique_id=923232529 instance=ExtResource("59_yh4ul")]
+position = Vector2(-205, 579)
+texture = ExtResource("61_sbc3o")
+flip_h = true
+drift = Vector2(30, 50)
+speed = 5.0
+
+[node name="Cloud24" parent="Clouds" unique_id=787549797 instance=ExtResource("59_yh4ul")]
+position = Vector2(1387, -159)
+texture = ExtResource("61_sbc3o")
+flip_h = true
+drift = Vector2(30, 50)
+speed = 5.0
+
+[node name="Cloud25" parent="Clouds" unique_id=755233604 instance=ExtResource("59_yh4ul")]
+position = Vector2(1208, -155)
+texture = ExtResource("61_sbc3o")
+drift = Vector2(30, 50)
+speed = 5.0
+
+[node name="Cloud5" parent="Clouds" unique_id=776579310 instance=ExtResource("59_yh4ul")]
+position = Vector2(-205, 579)
+texture = ExtResource("62_s8q5j")
+flip_h = true
+drift = Vector2(20, 60)
+speed = 5.0
+
+[node name="Cloud6" parent="Clouds" unique_id=2078627419 instance=ExtResource("59_yh4ul")]
+position = Vector2(-126, 694)
+texture = ExtResource("63_2nqbr")
+flip_h = true
+drift = Vector2(20, 60)
+speed = 5.0
+
+[node name="Cloud17" parent="Clouds" unique_id=1469733633 instance=ExtResource("59_yh4ul")]
+position = Vector2(-138, 759)
+texture = ExtResource("63_2nqbr")
+drift = Vector2(20, 60)
+speed = 5.0
+
+[node name="Cloud18" parent="Clouds" unique_id=292325909 instance=ExtResource("59_yh4ul")]
+position = Vector2(1176, 743)
+texture = ExtResource("63_2nqbr")
+drift = Vector2(20, 60)
+speed = 5.0
+
+[node name="Cloud19" parent="Clouds" unique_id=1373975260 instance=ExtResource("59_yh4ul")]
+position = Vector2(-145, -194)
+texture = ExtResource("63_2nqbr")
+drift = Vector2(20, 60)
+speed = 5.0
+
+[node name="Cloud20" parent="Clouds" unique_id=603725169 instance=ExtResource("59_yh4ul")]
+position = Vector2(1245, -188)
+texture = ExtResource("63_2nqbr")
+drift = Vector2(20, 60)
+speed = 5.0
+
+[node name="Cloud23" parent="Clouds" unique_id=808153772 instance=ExtResource("59_yh4ul")]
+position = Vector2(1341, 421)
+texture = ExtResource("63_2nqbr")
+drift = Vector2(20, 60)
+speed = 5.0
+
+[node name="Cloud7" parent="Clouds" unique_id=231713032 instance=ExtResource("59_yh4ul")]
+position = Vector2(-208, 538)
+texture = ExtResource("64_2nqbr")
+flip_h = true
+drift = Vector2(20, 60)
+
+[node name="Cloud10" parent="Clouds" unique_id=859450721 instance=ExtResource("59_yh4ul")]
+position = Vector2(1260, 528)
+texture = ExtResource("61_sbc3o")
+flip_h = true
+drift = Vector2(30, 50)
+speed = 5.0
+
+[node name="Cloud11" parent="Clouds" unique_id=1335970122 instance=ExtResource("59_yh4ul")]
+position = Vector2(1260, 528)
+texture = ExtResource("62_s8q5j")
+flip_h = true
+drift = Vector2(20, 60)
+speed = 5.0
+
+[node name="Cloud12" parent="Clouds" unique_id=674611679 instance=ExtResource("59_yh4ul")]
+position = Vector2(1339, 643)
+texture = ExtResource("63_2nqbr")
+flip_h = true
+drift = Vector2(20, 60)
+speed = 5.0
+
+[node name="Cloud13" parent="Clouds" unique_id=1417278220 instance=ExtResource("59_yh4ul")]
+position = Vector2(1275, 526)
+texture = ExtResource("64_2nqbr")
+flip_h = true
+drift = Vector2(20, 60)
 
 [connection signal="pressed" from="CanvasLayer/EndturnButton" to="GameFlow" method="end_turn"]

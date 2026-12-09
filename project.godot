@@ -13,6 +13,7 @@ config_version=5
 config/name="Tiny-War"
 run/main_scene="uid://wmfnb0v84ovg"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="uid://ji5pwl3m0vo7"
 
 [autoload]
 
