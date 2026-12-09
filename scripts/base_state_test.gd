@@ -29,32 +29,32 @@ func _ready() -> void:
 	# TEST 1: New base starts healthy.
 	check("New base is healthy", base.get_damage_state() == "healthy")
 
-	# TEST 2: Small damage keeps the base healthy.
+	# TEST 2: Small damage keeps the base healthy (bases have 60 HP since Change Request 3).
 	base.take_damage(10)
 
-	check("290 HP is healthy", base.get_damage_state() == "healthy")
+	check("50 HP is healthy", base.get_damage_state() == "healthy")
 	check("No signal while healthy", signal_count == 0)
 
-	# TEST 3: Reduce HP to 200.
-	base.take_damage(90)
+	# TEST 3: Reduce HP to 35 (smoke at 40 or less).
+	base.take_damage(15)
 
-	check("200 HP is smoke", base.get_damage_state() == "smoke")
+	check("35 HP is smoke", base.get_damage_state() == "smoke")
 	check("Smoke signal emitted once", signal_count == 1)
 
 	# TEST 4: More damage while smoking.
-	base.take_damage(50)
+	base.take_damage(5)
 
-	check("150 HP is smoke", base.get_damage_state() == "smoke")
+	check("30 HP is smoke", base.get_damage_state() == "smoke")
 	check("No extra smoke signal", signal_count == 1)
 
-	# TEST 5: Reduce HP to 100.
-	base.take_damage(50)
+	# TEST 5: Reduce HP to 20 (fire at 20 or less).
+	base.take_damage(10)
 
-	check("100 HP is fire", base.get_damage_state() == "fire")
+	check("20 HP is fire", base.get_damage_state() == "fire")
 	check("Fire signal emitted", signal_count == 2)
 
 	# TEST 6: Destroy the base.
-	base.take_damage(100)
+	base.take_damage(20)
 
 	check("0 HP is destroyed", base.get_damage_state() == "destroyed")
 	check("Destroyed signal emitted", signal_count == 3)
