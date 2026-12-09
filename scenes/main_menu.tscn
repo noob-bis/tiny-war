@@ -35,6 +35,7 @@
 [ext_resource type="Script" uid="uid://cm1ky7igolty3" path="res://scripts/water_foam.gd" id="22_foam"]
 [ext_resource type="SpriteFrames" uid="uid://flji2geomewj" path="res://assets/Decor Frames/rubber_duck.tres" id="23_68b7m"]
 [ext_resource type="Texture2D" uid="uid://c8pmx2kv5qd6c" path="res://assets/Buildings/Monster/Cave_Idle.png" id="25_xyero"]
+[ext_resource type="PackedScene" path="res://scenes/popup.tscn" id="popup_scene"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_menu64"]
 texture = ExtResource("2_qoj47")
@@ -779,10 +780,11 @@ layout_mode = 0
 offset_left = 552.0
 offset_top = 400.0
 offset_right = 728.0
-offset_bottom = 585.0
+offset_bottom = 700.0
 theme_override_constants/separation = 28
 
 [node name="StartButton" type="Button" parent="VBoxContainer" unique_id=398481713]
+mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.007843138, 0.007843138, 0.007843138, 1)
@@ -806,7 +808,58 @@ texture = ExtResource("20_ribbon_blue")
 patch_margin_left = 32
 patch_margin_right = 32
 
+[node name="HowToPlayButton" type="Button" parent="VBoxContainer"]
+mouse_default_cursor_shape = 2
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.007843138, 0.007843138, 0.007843138, 1)
+theme_override_fonts/font = SubResource("FontVariation_w44g7")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxFlat_npng3")
+text = "How to play"
+flat = true
+
+[node name="Ribbon" type="NinePatchRect" parent="VBoxContainer/HowToPlayButton"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("20_ribbon_blue")
+patch_margin_left = 32
+patch_margin_right = 32
+
+[node name="CreditsButton" type="Button" parent="VBoxContainer"]
+mouse_default_cursor_shape = 2
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.007843138, 0.007843138, 0.007843138, 1)
+theme_override_fonts/font = SubResource("FontVariation_w44g7")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxFlat_npng3")
+text = "Credits"
+flat = true
+
+[node name="Ribbon" type="NinePatchRect" parent="VBoxContainer/CreditsButton"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("20_ribbon_blue")
+patch_margin_left = 32
+patch_margin_right = 32
+
 [node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=50219835]
+mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.007843138, 0.007843138, 0.007843138, 1)
@@ -911,8 +964,64 @@ text = "WAR"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1916726432]
 stream = ExtResource("17_j7ex8")
-volume_db = -10.677
+bus = &"Music"
 autoplay = true
+
+[node name="HowToPlay" parent="." instance=ExtResource("popup_scene")]
+title = "How to play"
+body = "[b]Goal[/b]
+Destroy the enemy base. After 40 turns, the player with more base HP wins.
+
+[b]Your turn[/b]
+1. You get coins at the start of every turn (more every 5 turns).
+2. Deploy units on the green tiles next to your base. Melee 100, Ranged 120, Tank 150 coins. Up to 6 units.
+3. Click a unit. Blue tiles = it can move there. Red = it can attack.
+4. Each unit moves once and attacks once per turn. The sword and arrow over a selected unit show what it can still do. A new unit waits until your next turn.
+5. Click End Turn when you are done.
+
+[b]Units[/b]
+Melee beats Ranged. Ranged beats Tank. Tank beats Melee.
+
+[b]Flag zone[/b]
+Hold the 4 middle tiles alone at the start of your turn: +40 coins and the enemy base loses 15 HP.
+If both players are inside, only a Tank can hold it.
+Your HUD shows a gold [b]Flag +40 / -15[/b] while you hold it. [b]Flag tied[/b] = nobody gets it.
+
+[b]Bases[/b]
+A base hits any enemy that ends its turn next to it for 10 HP."
+
+[node name="Credits" parent="." instance=ExtResource("popup_scene")]
+title = "Credits"
+body = "[center][b]TINY WAR[/b]
+Team Noob - COMP214 Project Management
+Saskatchewan Polytechnic - 2026[/center]
+
+[b]Team[/b]
+Vu Cong Bui - Team Lead
+Chakma Dev - Programming Lead
+Christopher Toutsaint - Media Lead
+Thi Thuy Vi Nguyen - Document Lead
+
+[b]Sponsors[/b]
+Michael Vance - Michael Barclay
+
+[b]Made with[/b]
+Godot Engine 4 (MIT licence)
+
+[b]Art[/b]
+Tiny Swords and Tiny Swords (Enemy Pack) by Pixel Frog
+pixelfrog-assets.itch.io/tiny-swords
+
+[b]Font[/b]
+MedievalSharp by Wojciech Kalinowski (SIL Open Font License)
+
+[b]Music and sounds[/b]
+Coin sound by freesound_gamestudio (Pixabay Content License)
+Other music and sound effects: free sound libraries, full list in the Project Binder
+
+Thanks for playing!"
 
 [connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]

@@ -22,9 +22,11 @@ const PLAYER_COUNT = 8 # up to 8 sounds at the same time
 var players: Array = []
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS # the Close click still sounds while a popup pauses the game
 	for i in PLAYER_COUNT:
 		var player = AudioStreamPlayer.new()
 		add_child(player)
+		player.bus = "SFX" # one slider for all effects (Audio panel, bottom of the editor)
 		players.append(player)
 
 func play(sound: String, volume_db := 0.0) -> AudioStreamPlayer:

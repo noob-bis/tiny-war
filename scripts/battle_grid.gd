@@ -19,6 +19,16 @@ func _process(_delta: float) -> void:
 	if tile != hovered_tile:
 		hovered_tile = tile
 		queue_redraw()
+	update_cursor()
+
+func update_cursor() -> void:
+	# hand = you can click it, forbidden = the selected unit can't do anything there
+	var shape = Input.CURSOR_ARROW
+	if game_flow.is_my_unit(hovered_tile):
+		shape = Input.CURSOR_POINTING_HAND
+	elif game_flow.selected_unit_index != -1 and hovered_tile != NO_TILE and hovered_tile not in game_flow.highlight_tiles():
+		shape = Input.CURSOR_FORBIDDEN
+	Input.set_default_cursor_shape(shape)
 
 func _draw() -> void:
 	if hovered_tile == NO_TILE:
