@@ -91,13 +91,16 @@ const FLAG_TILES = [Vector2i(5, 3), Vector2i(6, 3), Vector2i(5, 4), Vector2i(6, 
 const FLAG_COINS = 40
 const FLAG_DAMAGE = 15
 const SECOND_PLAYER_BONUS = 30
-const FLAG_TOWERS = {
-	0: preload("res://assets/Buildings/Yellow Buildings/Tower.png"),
-	1: preload("res://assets/Buildings/Blue Buildings/Tower.png"),
-	2: preload("res://assets/Buildings/Red Buildings/Tower.png"),}
-const FLAG_GROUND = preload("res://assets/Terrain/Tileset/Tilemap_color4.png")
-# FLAG_TILES order: top-left, top-right, bottom-left, bottom-right -> the matching corner pieces
-const FLAG_PATCH_PIECES = [Vector2(0, 0), Vector2(2, 0), Vector2(0, 2), Vector2(2, 2)]
+const FLAG_PICTURES = {
+	0: preload("res://assets/UI Elements/Flag/flag_white.png"),
+	1: preload("res://assets/UI Elements/Flag/flag_blue.png"),
+	2: preload("res://assets/UI Elements/Flag/flag_red.png"),}
+const FLAG_WATER = preload("res://assets/Terrain/Tileset/Water Background color.png")
+const FLAG_SHORE = preload("res://assets/Terrain/Tileset/Tilemap_color3.png") # same grass as the Ground layer
+const FLAG_STONE = preload("res://assets/Decor Frames/water_rocks_04.tres")
+const FLAG_SMALL_STONE = preload("res://assets/Decor Frames/water_rocks_01.tres")
+const FLAG_GOLD = preload("res://assets/Terrain/Decorations/Gold/Gold Stone 4_Highlight.png")
+const FLAG_GOLD_SMALL = preload("res://assets/Terrain/Decorations/Gold/Gold Stone 3_Highlight.png")
 const FLAG_COLORS = {0: Color(1.0, 0.85, 0.2), 1: Color(0.3, 0.55, 1.0), 2: Color(1.0, 0.3, 0.3)}
 
 var selected_unit_index = -1
@@ -110,7 +113,7 @@ var base_effects: Dictionary = {}
 var obstacle_sprites: Array = []
 var base_sprites: Dictionary = {}
 var match_ready := false
-var flag_tower: Sprite2D
+var flag_pole: Sprite2D
 var busy := 0 # moves and attacks still playing; End Turn waits for them
 
 @onready var mouse_input = $"../MouseInput"
@@ -141,6 +144,8 @@ func _process(_delta: float) -> void:
 		var sprite = obstacle_sprites[i]
 		sprite.frame = (Time.get_ticks_msec() / OBSTACLE_FRAME_MS + i * 3) % sprite.hframes
 
+	if flag_pole:
+		flag_pole.skew = sin(Time.get_ticks_msec() / 300.0) * 0.08 # flag moves in the wind
 	update_hud()
 	for unit in units:
 		update_bar(unit)
@@ -169,7 +174,7 @@ func _ready() -> void:
 	position = grid.position
 	make_obstacles()
 	make_bases()
-	make_flag_tower()
+	make_flag_pool()
 
 	play_again_button.pressed.connect(_on_play_again)
 
@@ -480,8 +485,8 @@ func flag_line(player: int) -> String:
 	# one more HUD line: shows who gets the flag reward at the start of their turn
 	var holder = flag_holder()
 	if holder == player:
-		var tower = FLAG_TOWERS[player].resource_path
-		return "\n[img height=30]%s[/img] [pulse freq=1.5 color=#ffffff40][color=gold]Flag +%d / -%d[/color][/pulse]" % [tower, FLAG_COINS, FLAG_DAMAGE]
+		var flag = FLAG_PICTURES[player].resource_path
+		return "\n[img height=30]%s[/img] [pulse freq=1.5 color=#ffffff40][color=gold]Flag +%d / -%d[/color][/pulse]" % [flag, FLAG_COINS, FLAG_DAMAGE]
 	if holder == 0 and flag_contested():
 		return "\n[color=gray]Flag tied[/color]"
 	return ""
@@ -982,22 +987,60 @@ func pay_flag(player: int) -> void:
 	show_message("Flag held: +%d coins, enemy base -%d" % [FLAG_COINS, FLAG_DAMAGE])
 
 func draw_flag_zone() -> void:
-	# a patch of dirt ground (the 4 corner pieces of the brown tileset) under the tower;
-	# the tower shows who holds the zone (yellow = nobody)
-	for i in FLAG_TILES.size():
-		var piece = FLAG_PATCH_PIECES[i] * 64
-		draw_texture_rect_region(FLAG_GROUND, Rect2(GridUtils.cell_to_pixel(FLAG_TILES[i]), Vector2(64, 64)), Rect2(piece, Vector2(64, 64)))
-	if flag_tower:
-		flag_tower.texture = FLAG_TOWERS[flag_holder()]
+	# a small pond on the 4 flag tiles; the grass around it gets the shore pieces of
+	# the tileset (the light border faces the water, like the island edges)
+	var top_left = GridUtils.cell_to_pixel(FLAG_TILES[0])
+	var size = Vector2(64, 64)
+	# water under the pond and under the 8 shore tiles (shows through the border)
+	draw_texture_rect(FLAG_WATER, Rect2(top_left - Vector2(0, 64), Vector2(128, 256)), true)
+	draw_texture_rect(FLAG_WATER, Rect2(top_left - Vector2(64, 0), Vector2(256, 128)), true)
+	# shore piece in the tileset (x, y) -> where it goes, next to the pond
+	var shore = {
+		Vector2(1, 2): [Vector2(0, -1), Vector2(1, -1)], # grass above, border at the bottom
+		Vector2(1, 0): [Vector2(0, 2), Vector2(1, 2)], # grass below, border at the top
+		Vector2(2, 1): [Vector2(-1, 0), Vector2(-1, 1)], # grass on the left, border on the right
+		Vector2(0, 1): [Vector2(2, 0), Vector2(2, 1)],} # grass on the right, border on the left
+	for piece in shore:
+		for cell in shore[piece]:
+			draw_texture_rect_region(FLAG_SHORE, Rect2(top_left + cell * 64, size), Rect2(piece * 64, size))
+	if flag_pole:
+		flag_pole.texture = FLAG_PICTURES[flag_holder()]
 
-func make_flag_tower() -> void:
-	# a small watchtower in the middle of the zone (64 x 128, half size)
-	flag_tower = Sprite2D.new()
-	flag_tower.texture = FLAG_TOWERS[0]
-	flag_tower.scale = Vector2(0.5, 0.5)
-	flag_tower.position = GridUtils.cell_to_pixel(FLAG_TILES[0]) + Vector2(64, 18) # stands on the middle of the 4 tiles
-	# drawn after the dirt patch; units are added later, so they stand in front of it
-	add_child(flag_tower)
+func make_flag_pool() -> void:
+	# a stone on each flag tile (units stand on them), the flag on a small stone in the
+	# middle, and some gold on the shore (the zone pays coins)
+	for cell in FLAG_TILES:
+		add_flag_decor(FLAG_STONE, GridUtils.cell_to_pixel(cell) + Vector2(32, 38))
+	var middle = GridUtils.cell_to_pixel(FLAG_TILES[3]) # where the 4 tiles meet
+	add_flag_decor(FLAG_SMALL_STONE, middle + Vector2(0, 4))
+	flag_pole = Sprite2D.new()
+	flag_pole.texture = FLAG_PICTURES[0]
+	flag_pole.centered = false
+	flag_pole.offset = Vector2(-4, -36) # the bottom of the pole stands on the stone
+	flag_pole.scale = Vector2(1.7, 1.7)
+	flag_pole.position = middle + Vector2(0, 6)
+	add_child(flag_pole)
+	var corner = GridUtils.cell_to_pixel(FLAG_TILES[0])
+	add_gold(FLAG_GOLD, corner + Vector2(142, 92), 0.55) # right shore
+	add_gold(FLAG_GOLD_SMALL, corner + Vector2(-8, 130), 0.5) # bottom-left corner
+	add_gold(FLAG_GOLD_SMALL, corner + Vector2(-14, 36), 0.45) # left shore
+
+func add_flag_decor(frames: SpriteFrames, where: Vector2) -> void:
+	var sprite = AnimatedSprite2D.new()
+	sprite.sprite_frames = frames
+	sprite.position = where
+	add_child(sprite)
+	sprite.play()
+
+func add_gold(texture: Texture2D, where: Vector2, size: float) -> void:
+	# 6 frames side by side; it sparkles with the obstacle animation in _process
+	var sprite = Sprite2D.new()
+	sprite.texture = texture
+	sprite.hframes = 6
+	sprite.scale = Vector2(size, size)
+	sprite.position = where
+	add_child(sprite)
+	obstacle_sprites.append(sprite)
 
 func show_action_icons(unit: Dictionary, unit_pos: Vector2) -> void:
 	# sword = can still attack, arrow = can still move; dark = already used this turn
