@@ -12,7 +12,7 @@ extends Control
 # move, copy or delete it in the editor. Decor sorts by height, so lower things are in front.
 
 @onready var clouds = [$Decoration/ClouldLeft, $Decoration/ClouldRight]
-@onready var buttons = [$VBoxContainer/StartButton, $VBoxContainer/ExitButton]
+@onready var buttons = [$VBoxContainer/StartButton, $VBoxContainer/HowToPlayButton, $VBoxContainer/CreditsButton, $VBoxContainer/ExitButton]
 @onready var decor = $Decor
 @onready var duck = $Decor/River/Duck
 @onready var title = $TitleArea
@@ -36,6 +36,16 @@ func _on_start_button_pressed() -> void:
 	Sfx.play("click")
 	# Open the battle scene
 	get_tree().change_scene_to_file("res://scenes/battle_map.tscn")
+
+
+# How to play and Credits open the same popup scene with different text
+func _on_how_to_play_button_pressed() -> void:
+	Sfx.play("click")
+	$HowToPlay.open()
+
+func _on_credits_button_pressed() -> void:
+	Sfx.play("click")
+	$Credits.open()
 
 
 # When the player clicks Exit
