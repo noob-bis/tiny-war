@@ -2,7 +2,7 @@ extends Control
 # logos fade in and out one by one, then "Click to start" opens the menu.
 # Ending on a click also lets the browser play the menu music (browsers block sound before the first click).
 
-@export var pictures: Array[Texture2D] = [] # team logo, school logo, team picture (drag them in, in order)
+@export var pictures: Array[Texture2D] = [] # team logo, then the school logo (drag them in, in order)
 @export var show_time := 1.5
 @export var fade_time := 0.5
 
