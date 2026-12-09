@@ -122,6 +122,10 @@ var busy := 0 # moves and attacks still playing; End Turn waits for them
 @onready var player1_hud = $"../CanvasLayer/Player1HUD"
 @onready var player2_hud = $"../CanvasLayer/Player2HUD"
 @onready var unit_info = $"../CanvasLayer/UnitInfo"
+@onready var action_icons = $"../CanvasLayer/ActionIcons"
+@onready var attack_icon = $"../CanvasLayer/ActionIcons/Attack"
+@onready var move_icon = $"../CanvasLayer/ActionIcons/Move"
+const USED_TINT = Color(0.3, 0.3, 0.3, 0.8) # an action already used this turn
 @onready var button_info = $"../CanvasLayer/ButtonInfo"
 @onready var phase_hud = $"../CanvasLayer/Phase"
 @onready var winner_label = $"../CanvasLayer/WinnerLabel"
@@ -454,6 +458,7 @@ func update_hud() -> void:
 	# stats of the clicked unit, shown above it (hidden when nothing is selected)
 	if selected_unit_index == -1:
 		unit_info.visible = false
+		action_icons.visible = false
 	else:
 		var unit = units[selected_unit_index]
 		var stats = UnitData.get_stats(unit["type"])
@@ -463,6 +468,7 @@ func update_hud() -> void:
 		unit_info.position = unit_pos + Vector2(-unit_info.size.x / 2, -unit_info.size.y - 45)
 		if unit_info.position.y < 0:
 			unit_info.position.y = unit_pos.y + 40 # top row: show it under the unit instead
+		show_action_icons(unit, unit_pos)
 		unit_info.visible = true
 
 
@@ -992,3 +998,16 @@ func make_flag_tower() -> void:
 	flag_tower.position = GridUtils.cell_to_pixel(FLAG_TILES[0]) + Vector2(64, 18) # stands on the middle of the 4 tiles
 	# drawn after the dirt patch; units are added later, so they stand in front of it
 	add_child(flag_tower)
+
+func show_action_icons(unit: Dictionary, unit_pos: Vector2) -> void:
+	# sword = can still attack, arrow = can still move; dark = already used this turn
+	var mine = unit["player"] == TurnManager.current_player and TurnManager.get_current_phase() == "Command"
+	action_icons.visible = mine
+	if not mine:
+		return
+	attack_icon.modulate = USED_TINT if unit["acted"] else Color.WHITE
+	move_icon.modulate = USED_TINT if unit["moved"] else Color.WHITE
+	action_icons.position.x = unit_pos.x - action_icons.size.x / 2
+	action_icons.position.y = unit_info.position.y - action_icons.size.y - 2 # on top of the HP box
+	if action_icons.position.y < 0:
+		action_icons.position.y = unit_info.position.y + unit_info.size.y + 2 # top row: under the HP box
