@@ -111,6 +111,7 @@ var obstacle_sprites: Array = []
 var base_sprites: Dictionary = {}
 var match_ready := false
 var flag_tower: Sprite2D
+var busy := 0 # moves and attacks still playing; End Turn waits for them
 
 @onready var mouse_input = $"../MouseInput"
 @onready var player_economy = $"../PlayerEconomy"
@@ -544,6 +545,9 @@ func hide_button_info() -> void:
 
 func end_turn() -> void:
 	if game_over : return
+	if busy > 0:
+		show_message("Wait until the unit finishes")
+		return
 	Sfx.play("click")
 	TurnManager.advance_phase()
 
@@ -738,6 +742,7 @@ func walk(unit: Dictionary, path: Array) -> void:
 	var key = "%d_%s" % [unit["player"], unit["type"]]
 	var tween = sprite.create_tween() # stops by itself if the sprite is freed
 	sprite.play("run")
+	wait_for(WALK_TIME * path.size())
 	
 	var steps = Sfx.play("footsteps", -6.0)
 	if steps:
@@ -784,7 +789,16 @@ func strike(attacker: Dictionary, target_tile: Vector2i) -> float:
 		get_tree().create_timer(hit_time).timeout.connect(shoot.bind(attacker["position"], target_tile, attacker["player"]))
 		var distance = (GridUtils.cell_to_pixel(target_tile) - GridUtils.cell_to_pixel(attacker["position"])).length()
 		hit_time += distance / ARROW_SPEED
+	wait_for(hit_time + 0.3)
 	return hit_time
+
+func wait_for(seconds: float) -> void:
+	# End Turn is blocked until this animation is over (a timer, so it also ends if the unit dies)
+	busy += 1
+	get_tree().create_timer(seconds).timeout.connect(not_busy)
+
+func not_busy() -> void:
+	busy -= 1
 
 func end_attack(unit: Dictionary) -> void:
 	var key = "%d_%s" % [unit["player"], unit["type"]]
