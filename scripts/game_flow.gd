@@ -98,9 +98,9 @@ const FLAG_PICTURES = {
 const FLAG_WATER = preload("res://assets/Terrain/Tileset/Water Background color.png")
 const FLAG_SHORE = preload("res://assets/Terrain/Tileset/Tilemap_color3.png") # same grass as the Ground layer
 const FLAG_STONE = preload("res://assets/Decor Frames/water_rocks_04.tres")
+const FLAG_STONE_SPOT = Vector2(32, 46) # the feet of a unit on the tile
+const FLAG_STONE_SIZE = 1.2
 const FLAG_SMALL_STONE = preload("res://assets/Decor Frames/water_rocks_01.tres")
-const FLAG_GOLD = preload("res://assets/Terrain/Decorations/Gold/Gold Stone 4_Highlight.png")
-const FLAG_GOLD_SMALL = preload("res://assets/Terrain/Decorations/Gold/Gold Stone 3_Highlight.png")
 const FLAG_COLORS = {0: Color(1.0, 0.85, 0.2), 1: Color(0.3, 0.55, 1.0), 2: Color(1.0, 0.3, 0.3)}
 
 var selected_unit_index = -1
@@ -1007,10 +1007,10 @@ func draw_flag_zone() -> void:
 		flag_pole.texture = FLAG_PICTURES[flag_holder()]
 
 func make_flag_pool() -> void:
-	# a stone on each flag tile (units stand on them), the flag on a small stone in the
-	# middle, and some gold on the shore (the zone pays coins)
+	# a stone on each flag tile, under the feet of a unit standing there,
+	# and the flag on a small stone in the middle
 	for cell in FLAG_TILES:
-		add_flag_decor(FLAG_STONE, GridUtils.cell_to_pixel(cell) + Vector2(32, 38))
+		add_flag_decor(FLAG_STONE, GridUtils.cell_to_pixel(cell) + FLAG_STONE_SPOT, FLAG_STONE_SIZE)
 	var middle = GridUtils.cell_to_pixel(FLAG_TILES[3]) # where the 4 tiles meet
 	add_flag_decor(FLAG_SMALL_STONE, middle + Vector2(0, 4))
 	flag_pole = Sprite2D.new()
@@ -1020,27 +1020,14 @@ func make_flag_pool() -> void:
 	flag_pole.scale = Vector2(1.7, 1.7)
 	flag_pole.position = middle + Vector2(0, 6)
 	add_child(flag_pole)
-	var corner = GridUtils.cell_to_pixel(FLAG_TILES[0])
-	add_gold(FLAG_GOLD, corner + Vector2(142, 92), 0.55) # right shore
-	add_gold(FLAG_GOLD_SMALL, corner + Vector2(-8, 130), 0.5) # bottom-left corner
-	add_gold(FLAG_GOLD_SMALL, corner + Vector2(-14, 36), 0.45) # left shore
 
-func add_flag_decor(frames: SpriteFrames, where: Vector2) -> void:
+func add_flag_decor(frames: SpriteFrames, where: Vector2, size := 1.0) -> void:
 	var sprite = AnimatedSprite2D.new()
+	sprite.scale = Vector2(size, size)
 	sprite.sprite_frames = frames
 	sprite.position = where
 	add_child(sprite)
 	sprite.play()
-
-func add_gold(texture: Texture2D, where: Vector2, size: float) -> void:
-	# 6 frames side by side; it sparkles with the obstacle animation in _process
-	var sprite = Sprite2D.new()
-	sprite.texture = texture
-	sprite.hframes = 6
-	sprite.scale = Vector2(size, size)
-	sprite.position = where
-	add_child(sprite)
-	obstacle_sprites.append(sprite)
 
 func show_action_icons(unit: Dictionary, unit_pos: Vector2) -> void:
 	# sword = can still attack, arrow = can still move; dark = already used this turn
