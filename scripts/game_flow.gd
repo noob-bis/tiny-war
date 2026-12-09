@@ -467,7 +467,26 @@ func update_hud() -> void:
 
 
 func player_text(player: int, base_hp: int) -> String:
-	return "Player %d\n[img=24]%s[/img] %d\nBase HP: %d" % [player, COIN_ICON_PATH, player_economy.get_coins(player), base_hp]
+	var text = "Player %d\n[img=24]%s[/img] %d\nBase HP: %d" % [player, COIN_ICON_PATH, player_economy.get_coins(player), base_hp]
+	return text + flag_line(player)
+
+func flag_line(player: int) -> String:
+	# one more HUD line: shows who gets the flag reward at the start of their turn
+	var holder = flag_holder()
+	if holder == player:
+		var tower = FLAG_TOWERS[player].resource_path
+		return "\n[img height=30]%s[/img] [pulse freq=1.5 color=#ffffff40][color=gold]Flag +%d / -%d[/color][/pulse]" % [tower, FLAG_COINS, FLAG_DAMAGE]
+	if holder == 0 and flag_contested():
+		return "\n[color=gray]Flag tied[/color]"
+	return ""
+
+func flag_contested() -> bool:
+	# both players stand in the zone and the Tank rule did not pick one
+	var teams = {}
+	for unit in units:
+		if unit["position"] in FLAG_TILES:
+			teams[unit["player"]] = true
+	return teams.size() == 2
 
 func _on_pick(kind: String) -> void:
 	Sfx.play("click")
