@@ -64,6 +64,8 @@
 [ext_resource type="Texture2D" uid="uid://b7y73ukft382f" path="res://assets/Terrain/Decorations/Clouds/Clouds_04.png" id="62_s8q5j"]
 [ext_resource type="Texture2D" uid="uid://bfshb0nvungc4" path="res://assets/Terrain/Decorations/Clouds/Clouds_05.png" id="63_2nqbr"]
 [ext_resource type="Texture2D" uid="uid://cdgngqmmpd8kp" path="res://assets/Terrain/Decorations/Clouds/Clouds_06.png" id="64_2nqbr"]
+[ext_resource type="Texture2D" uid="uid://cawvwbq4cai88" path="res://assets/UI Elements/UI Elements/Icons/Icon_05.png" id="icon_attack"]
+[ext_resource type="Texture2D" uid="uid://bwfiiptpuves" path="res://assets/UI Elements/UI Elements/Icons/Icon_07.png" id="icon_move"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7eff0"]
 texture = ExtResource("1_ijbqd")
@@ -2230,6 +2232,29 @@ theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxTexture_4lnce")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ActionIcons" type="HBoxContainer" parent="CanvasLayer"]
+visible = false
+offset_right = 66.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Attack" type="TextureRect" parent="CanvasLayer/ActionIcons"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("icon_attack")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Move" type="TextureRect" parent="CanvasLayer/ActionIcons"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("icon_move")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TurnBanner" type="TextureRect" parent="CanvasLayer" unique_id=880453023]
 anchors_preset = 5
