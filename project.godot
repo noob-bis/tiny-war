@@ -16,6 +16,10 @@ run/main_scene="res://scenes/intro.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://ji5pwl3m0vo7"
 
+[audio]
+
+buses/default_bus_layout="res://assets/Audio/default_bus_layout.tres"
+
 [autoload]
 
 UnitData="*uid://cit83cmfrlxk"

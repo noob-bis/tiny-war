@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b4k3aqcptjccv"]
 
-[ext_resource type="Texture2D" uid="uid://dvhjb5yhac5ur" path="res://smoke/smoke-gray-48.png" id="1_32ckd"]
+[ext_resource type="Texture2D" uid="uid://dvhjb5yhac5ur" path="res://assets/Particle FX/smoke-gray-48.png" id="1_32ckd"]
 [ext_resource type="Script" uid="uid://sxet4h4d1cia" path="res://scripts/impact.gd" id="1_ib0fc"]
-[ext_resource type="Texture2D" uid="uid://bpboym21yxnot" path="res://flames/flame-fire-48.png" id="2_mhqou"]
-[ext_resource type="Texture2D" uid="uid://cimq7h2oj1mmw" path="res://flames/flame-fire-64.png" id="3_lxk3r"]
+[ext_resource type="Texture2D" uid="uid://bpboym21yxnot" path="res://assets/Particle FX/flame-fire-48.png" id="2_mhqou"]
+[ext_resource type="Texture2D" uid="uid://cimq7h2oj1mmw" path="res://assets/Particle FX/flame-fire-64.png" id="3_lxk3r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mhqou"]
 atlas = ExtResource("1_32ckd")

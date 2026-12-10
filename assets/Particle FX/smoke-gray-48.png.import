@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpboym21yxnot"
-path="res://.godot/imported/flame-fire-48.png-79f7902bae342226565d23501f93e472.ctex"
+uid="uid://dvhjb5yhac5ur"
+path="res://.godot/imported/smoke-gray-48.png-a6dacce6ac686d5052a4efa3896e1361.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://flames/flame-fire-48.png"
-dest_files=["res://.godot/imported/flame-fire-48.png-79f7902bae342226565d23501f93e472.ctex"]
+source_file="res://assets/Particle FX/smoke-gray-48.png"
+dest_files=["res://.godot/imported/smoke-gray-48.png-a6dacce6ac686d5052a4efa3896e1361.ctex"]
 
 [params]
 
