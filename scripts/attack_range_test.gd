@@ -1,56 +1,29 @@
 extends Node2D
 
-# Tiny War - Attack Range Test
-# Task 2.1.3.1
-
-# Load the attack range checker
-const AttackRange = preload("res://scripts/attack_range.gd")
-
-# Create a checker to use in our tests
-var attack_checker = AttackRange.new()
+var checker = preload("res://scripts/attack_range.gd").new()
+var passed_tests := 0
+var failed_tests := 0
 
 
-# Run the tests when the scene starts
+# melee and tank reach 1 tile, ranged reaches 3
 func _ready() -> void:
-
 	print("===== ATTACK RANGE TEST =====")
-
-	# Melee can attack 1 tile away
-	test_attack("Melee 1 tile", Vector2i(2, 2), Vector2i(3, 2), 1, true)
-
-	# Melee cannot attack 2 tiles away
-	test_attack("Melee 2 tiles", Vector2i(2, 2), Vector2i(4, 2), 1, false)
-
-	# Ranged can attack 3 tiles away
-	test_attack("Ranged 3 tiles", Vector2i(2, 2), Vector2i(5, 2), 3, true)
-
-	# Ranged cannot attack 4 tiles away
-	test_attack("Ranged 4 tiles", Vector2i(2, 2), Vector2i(6, 2), 3, false)
-
-	# Tank can attack 1 tile away
-	test_attack("Tank 1 tile", Vector2i(2, 2), Vector2i(3, 2), 1, true)
-
-	# Tank cannot attack 2 tiles away
-	test_attack("Tank 2 tiles", Vector2i(2, 2), Vector2i(4, 2), 1, false)
-
-	# Attacking outside the battlefield should fail
-	test_attack("Outside grid", Vector2i(0, 0), Vector2i(-1, 0), 3, false)
-
-	print("===== TEST COMPLETE =====")
+	var start = Vector2i(2, 2)
+	check("Melee 1 tile", checker.can_attack(start, Vector2i(3, 2), 1))
+	check("Melee 2 tiles", not checker.can_attack(start, Vector2i(4, 2), 1))
+	check("Ranged 3 tiles", checker.can_attack(start, Vector2i(5, 2), 3))
+	check("Ranged 4 tiles", not checker.can_attack(start, Vector2i(6, 2), 3))
+	check("Tank 1 tile", checker.can_attack(start, Vector2i(3, 2), 1))
+	check("Tank 2 tiles", not checker.can_attack(start, Vector2i(4, 2), 1))
+	check("Outside grid", not checker.can_attack(Vector2i(0, 0), Vector2i(-1, 0), 3))
+	print("PASSED: ", passed_tests, "  FAILED: ", failed_tests)
 
 
-# Compare the actual result with the expected result
-func test_attack(
-	test_name: String,
-	start: Vector2i,
-	target: Vector2i,
-	attack_range: int,
-	expected: bool
-) -> void:
-
-	var result = attack_checker.can_attack(start, target, attack_range)
-
-	if result == expected:
+# print PASS or FAIL and count it
+func check(test_name: String, passed: bool) -> void:
+	if passed:
+		passed_tests += 1
 		print("PASS: ", test_name)
 	else:
+		failed_tests += 1
 		print("FAIL: ", test_name)

@@ -1,27 +1,18 @@
 extends Node
 
-# Stores which unit type beats another
-const COUNTERS = {
-	"melee": "ranged",
-	"ranged": "tank",
-	"tank": "melee"
-}
+# the type on the left is strong against the type on the right
+const COUNTERS = {"melee": "ranged", "ranged": "tank", "tank": "melee"}
 
-# Gets the damage modifier based on unit types
+
+# 1.5 when strong, 0.6 when weak, 1.0 otherwise
 func get_modifier(attacker_type: String, target_type: String) -> float:
-	# Attacker has advantage (50% more damage)
 	if COUNTERS.get(attacker_type) == target_type:
 		return 1.5
-
-	# Target has advantage (40% less damage)
 	if COUNTERS.get(target_type) == attacker_type:
 		return 0.6
-
-	# No advantage (normal damage, 100%)
 	return 1.0
 
-# Calculates final damage and rounds down
+
+# final damage, rounded down
 func calculate_damage(attacker_type: String, target_type: String, atk: int) -> int:
-	var modifier = get_modifier(attacker_type, target_type)
-	var damage = floori(atk * modifier)
-	return damage
+	return floori(atk * get_modifier(attacker_type, target_type))

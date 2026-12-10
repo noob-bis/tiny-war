@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/transition.gd" id="1_script"]
+
+[node name="Transition" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_script")
+
+[node name="Blocker" type="Control" parent="."]
+offset_right = 1280.0
+offset_bottom = 768.0
+
+[node name="Left" type="Node2D" parent="."]
+
+[node name="Right" type="Node2D" parent="."]

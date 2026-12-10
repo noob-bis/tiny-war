@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Tiny-War"
+config/version="1.0.0"
 run/main_scene="res://scenes/intro.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://ji5pwl3m0vo7"
@@ -28,6 +29,7 @@ BaseAttack="*uid://bbigw21b8gfq7"
 Obstacles="*uid://cmhq71yti7vc1"
 Sfx="*uid://cetam4hu6ej7f"
 Cursors="*res://scripts/cursors.gd"
+Transition="*res://scenes/transition.tscn"
 
 [display]
 

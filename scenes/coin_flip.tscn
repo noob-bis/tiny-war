@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://bifoxcvc3gxy3"]
+[gd_scene format=3 uid="uid://b7ulbpbdkr5oq"]
 
-[ext_resource type="Script" uid="uid://plhsgusjnrnl" path="res://scripts/coin_flip.gd" id="1_ip0qb"]
+[ext_resource type="Script" path="res://scripts/coin_flip.gd" id="1_ip0qb"]
 
 [node name="CoinFlip" type="Node2D" unique_id=1405845099]
 script = ExtResource("1_ip0qb")

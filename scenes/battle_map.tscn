@@ -2317,7 +2317,7 @@ Melee beats Ranged. Ranged beats Tank. Tank beats Melee.
 [b]Flag zone[/b]
 Hold the 4 middle tiles alone at the start of your turn: +40 coins and the enemy base loses 15 HP.
 If both players are inside, only a Tank can hold it.
-Your HUD shows a gold [b]Flag +40 / -15[/b] while you hold it. [b]Flag tied[/b] = nobody gets it.
+Your HUD shows a gold [b]Flag holding[/b] while you hold it. [b]Flag tied[/b] = nobody gets it.
 
 [b]Bases[/b]
 A base hits any enemy that ends its turn next to it for 10 HP."
