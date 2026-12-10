@@ -1,0 +1,23 @@
+name: Tests
+
+# run on every push to main and every pull request
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Download Godot
+        run: |
+          cd "$RUNNER_TEMP"
+          wget -q https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip
+          unzip -q Godot_v4.7.1-stable_linux.x86_64.zip
+
+      - name: Run tests
+        run: GODOT="$RUNNER_TEMP/Godot_v4.7.1-stable_linux.x86_64" bash .github/run_tests.sh
