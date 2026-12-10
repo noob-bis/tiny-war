@@ -1,18 +1,18 @@
 extends Sprite2D
 
-# A cloud that floats slowly around.
-@export var drift := Vector2(80, 20) # how far it can float from its spot, in pixels
-@export var speed := 10.0 # pixels per second
+@export var drift := Vector2(80, 20)
+@export var speed := 10.0
 
-@onready var home = position # the spot you placed it on
+@onready var home = position
 
 
+# start floating
 func _ready() -> void:
 	wander()
 
 
+# float to random spots near home, forever
 func wander() -> void:
-	# float to a random spot near home, then pick a new one, forever
 	while is_inside_tree():
 		var target = home + Vector2(randf_range(-drift.x, drift.x), randf_range(-drift.y, drift.y))
 		var tween = create_tween()

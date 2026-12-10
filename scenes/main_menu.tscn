@@ -377,6 +377,8 @@ corner_radius_bottom_left = 16
 shadow_size = 5
 shadow_offset = Vector2(0, 3.41)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hover"]
+
 [sub_resource type="FontVariation" id="FontVariation_g8g3n"]
 base_font = ExtResource("4_1sb1x")
 
@@ -432,14 +434,17 @@ texture = ExtResource("3_engjn")
 [node name="Tree1" parent="Decor/Human" unique_id=1335713111 instance=ExtResource("4_6h3lr")]
 position = Vector2(60, 140)
 sprite_frames = SubResource("SpriteFrames_ict6q")
+frame_progress = 0.0
 
 [node name="Tree9" parent="Decor/Human" unique_id=1371960199 instance=ExtResource("4_6h3lr")]
 position = Vector2(1091, 76)
 sprite_frames = SubResource("SpriteFrames_ict6q")
+frame_progress = 0.0
 
 [node name="Tree6" parent="Decor/Human" unique_id=1310543707 instance=ExtResource("4_6h3lr")]
 position = Vector2(298, 108)
 sprite_frames = SubResource("SpriteFrames_ict6q")
+frame_progress = 0.0
 
 [node name="Tree2" parent="Decor/Human" unique_id=2001229869 instance=ExtResource("4_6h3lr")]
 position = Vector2(90, 640)
@@ -784,13 +789,16 @@ offset_bottom = 700.0
 theme_override_constants/separation = 28
 
 [node name="StartButton" type="Button" parent="VBoxContainer" unique_id=398481713]
-mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.007843138, 0.007843138, 0.007843138, 1)
 theme_override_fonts/font = SubResource("FontVariation_w44g7")
 theme_override_font_sizes/font_size = 33
 theme_override_styles/normal = SubResource("StyleBoxFlat_npng3")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_hover")
 text = "Start Game"
 flat = true
 
@@ -808,18 +816,21 @@ texture = ExtResource("20_ribbon_blue")
 patch_margin_left = 32
 patch_margin_right = 32
 
-[node name="HowToPlayButton" type="Button" parent="VBoxContainer"]
-mouse_default_cursor_shape = 2
+[node name="HowToPlayButton" type="Button" parent="VBoxContainer" unique_id=1564695620]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.007843138, 0.007843138, 0.007843138, 1)
 theme_override_fonts/font = SubResource("FontVariation_w44g7")
 theme_override_font_sizes/font_size = 33
 theme_override_styles/normal = SubResource("StyleBoxFlat_npng3")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_hover")
 text = "How to play"
 flat = true
 
-[node name="Ribbon" type="NinePatchRect" parent="VBoxContainer/HowToPlayButton"]
+[node name="Ribbon" type="NinePatchRect" parent="VBoxContainer/HowToPlayButton" unique_id=1491697169]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
@@ -833,18 +844,21 @@ texture = ExtResource("20_ribbon_blue")
 patch_margin_left = 32
 patch_margin_right = 32
 
-[node name="CreditsButton" type="Button" parent="VBoxContainer"]
-mouse_default_cursor_shape = 2
+[node name="CreditsButton" type="Button" parent="VBoxContainer" unique_id=992565080]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.007843138, 0.007843138, 0.007843138, 1)
 theme_override_fonts/font = SubResource("FontVariation_w44g7")
 theme_override_font_sizes/font_size = 33
 theme_override_styles/normal = SubResource("StyleBoxFlat_npng3")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_hover")
 text = "Credits"
 flat = true
 
-[node name="Ribbon" type="NinePatchRect" parent="VBoxContainer/CreditsButton"]
+[node name="Ribbon" type="NinePatchRect" parent="VBoxContainer/CreditsButton" unique_id=1390847384]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
@@ -859,13 +873,16 @@ patch_margin_left = 32
 patch_margin_right = 32
 
 [node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=50219835]
-mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.007843138, 0.007843138, 0.007843138, 1)
 theme_override_fonts/font = SubResource("FontVariation_g8g3n")
 theme_override_font_sizes/font_size = 35
 theme_override_styles/normal = SubResource("StyleBoxFlat_npng3")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_hover")
 text = "Exit"
 flat = true
 
@@ -964,39 +981,47 @@ text = "WAR"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1916726432]
 stream = ExtResource("17_j7ex8")
-bus = &"Music"
 autoplay = true
+bus = &"Music"
 
-[node name="HowToPlay" parent="." instance=ExtResource("popup_scene")]
+[node name="HowToPlay" parent="." unique_id=1417512493 instance=ExtResource("popup_scene")]
+layout_mode = 1
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
 title = "How to play"
 body = "[b]Goal[/b]
-Destroy the enemy base. After 40 turns, the player with more base HP wins.
+Destroy the enemy base.
+Or after 40 turns, the player with more base HP wins.
 
 [b]Your turn[/b]
 1. You get coins at the start of every turn (more every 5 turns).
-2. Deploy units on the green tiles next to your base. Melee 100, Ranged 120, Tank 150 coins. Up to 6 units.
+2. Deploy units on the green tiles next to your base. Up to 6 units.
 3. Click a unit. Blue tiles = it can move there. Red = it can attack.
 4. Each unit moves once and attacks once per turn. The sword and arrow over a selected unit show what it can still do. A new unit waits until your next turn.
 5. Click End Turn when you are done.
 
-[b]Units[/b]
-Melee beats Ranged. Ranged beats Tank. Tank beats Melee.
-
 [b]Flag zone[/b]
 Hold the 4 middle tiles alone at the start of your turn: +40 coins and the enemy base loses 15 HP.
 If both players are inside, only a Tank can hold it.
-Your HUD shows a gold [b]Flag +40 / -15[/b] while you hold it. [b]Flag tied[/b] = nobody gets it.
+Your HUD shows a gold [b]Flag holding[/b] while you hold it. [b]Flag tied[/b] = nobody gets the benefit.
 
 [b]Bases[/b]
 A base hits any enemy that ends its turn next to it for 10 HP."
 
-[node name="Credits" parent="." instance=ExtResource("popup_scene")]
+[node name="Credits" parent="." unique_id=1691388496 instance=ExtResource("popup_scene")]
+layout_mode = 1
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
 title = "Credits"
 body = "[center][b]TINY WAR[/b]
-Team Noob - COMP214 Project Management
-Saskatchewan Polytechnic - 2026[/center]
+COMP214 Project Management
+Business Information System
+Saskatchewan Polytechnic
+2026[/center]
 
-[b]Team[/b]
+[b]Noob Team[/b]
 Vu Cong Bui - Team Lead
 Chakma Dev - Programming Lead
 Christopher Toutsaint - Media Lead
@@ -1009,6 +1034,7 @@ Michael Vance - Michael Barclay
 Godot Engine 4 (MIT licence)
 
 [b]Art[/b]
+All assets of this game are from:
 Tiny Swords and Tiny Swords (Enemy Pack) by Pixel Frog
 pixelfrog-assets.itch.io/tiny-swords
 
@@ -1016,12 +1042,11 @@ pixelfrog-assets.itch.io/tiny-swords
 MedievalSharp by Wojciech Kalinowski (SIL Open Font License)
 
 [b]Music and sounds[/b]
-Coin sound by freesound_gamestudio (Pixabay Content License)
-Other music and sound effects: free sound libraries, full list in the Project Binder
+Music and sound effects: Pixabay free
 
 Thanks for playing!"
 
 [connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
