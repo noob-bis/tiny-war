@@ -1,35 +1,39 @@
 # Tiny War
 
-Tiny War is a small turn-based strategy game we're building in Godot for our COMP214 project management class at Saskatchewan Polytechnic. Two players sit at the same computer, each controls a base in opposite corners of a small grid, and the goal is to knock down the other player's base first.
+A small turn-based strategy game made in Godot for COMP214 Project Management at Saskatchewan Polytechnic. Two players share one computer, Humans against Monsters.
 
-We're team Noob, and yes, we picked the name ourselves.
+Version 1.0.0
 
-## Where we're at
+## How to play
 
-Early days. The planning is done and we're just starting the actual Godot project, so there's nothing playable in here yet. This README will get updated as the game turns into something you can actually run.
+- Destroy the enemy base. After 40 turns, the player with more base HP wins. If it is a tie, the bigger army wins.
+- A coin flip picks who goes first. The second player gets 30 extra coins.
+- On your turn, deploy units next to your base, move, attack, then click End Turn.
+- Each unit can move once and attack once per turn. A new unit waits until your next turn.
+- Melee beats Ranged, Ranged beats Tank, Tank beats Melee.
+- Each base has 60 HP and hits enemies that end their turn next to it.
+- Hold the flag zone in the middle at the start of your turn to get 40 coins and damage the enemy base by 15. If both players are inside, only a Tank can hold it.
+- Everything is played with the mouse.
 
-## How the game is supposed to work
+## Run it
 
-- Two players, one machine, taking turns. No AI opponent and no online mode.
-- Two factions, something like Humans vs. Monsters, each with its own look.
-- One shared 12x8 grid. Each base sits just off a corner, with a couple of obstacle tiles in the middle to make chokepoints.
-- Three unit types that beat each other in a rock-paper-scissors way: Melee beats Ranged, Ranged beats Tank, Tank beats Melee.
-- Every turn you get coins, then you move, attack, deploy new units next to your base, and end your turn.
-- Killing a unit gives you bonus coins. Each base has 300 HP and hurts enemies that end their turn right next to it.
-- Matches are capped at 40 turns so a game always ends.
-- Everything is played with the mouse. No keyboard needed.
+Open the project in Godot 4.7 and press F5. The web version is exported with the "Web" preset.
 
-## Tech
+## Tests
 
-- Godot engine, exported as an HTML5 build so it runs in the browser
-- GDScript
-- Pixel art and sound effects from online packs
+The scenes in `scenes/` that end in `Test` or `_test` are small tests. Open one, press F6 and read the Output panel.
 
-## The team
+## Folders
 
-| Who                   | Role             |
-| --------------------- | ---------------- |
-| Vu Cong Bui           | Team Lead        |
-| Chakma Dev            | Programming Lead |
-| Toutsaint Christopher | Media Lead       |
-| Thi Thuy Vi Nguyen    | Document Lead    |
+- `scenes/` game and test scenes
+- `scripts/` GDScript code, the main game rules are in `game_flow.gd`
+- `assets/` art, sounds and fonts
+
+## Team Noob
+
+| Who                    | Role             |
+| ---------------------- | ---------------- |
+| Vu Cong Bui            | Team Lead        |
+| Chakma Dev             | Programming Lead |
+| Christopher Toutsaint  | Media Lead       |
+| Thi Thuy Vi Nguyen     | Document Lead    |

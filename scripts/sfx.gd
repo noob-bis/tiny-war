@@ -17,18 +17,22 @@ const SOUNDS = {
 	"hit_tank": preload("res://assets/Audio/hit_tank.mp3"),
 	"endgame": preload("res://assets/Audio/endgame.mp3"),
 }
-const PLAYER_COUNT = 8 # up to 8 sounds at the same time
+const PLAYER_COUNT = 8
 
 var players: Array = []
 
+
+# make a few players so sounds can overlap
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS # the Close click still sounds while a popup pauses the game
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i in PLAYER_COUNT:
 		var player = AudioStreamPlayer.new()
 		add_child(player)
-		player.bus = "SFX" # one slider for all effects (Audio panel, bottom of the editor)
+		player.bus = "SFX"
 		players.append(player)
 
+
+# play a sound on a free player
 func play(sound: String, volume_db := 0.0) -> AudioStreamPlayer:
 	if not SOUNDS.has(sound):
 		return null
@@ -38,11 +42,4 @@ func play(sound: String, volume_db := 0.0) -> AudioStreamPlayer:
 			player.volume_db = volume_db
 			player.play()
 			return player
-	return null
-
-func play_first(sounds: Array, volume_db := 0.0) -> AudioStreamPlayer:
-	# plays the first sound we have a file for
-	for sound in sounds:
-		if SOUNDS.has(sound):
-			return play(sound, volume_db)
 	return null

@@ -1,62 +1,18 @@
 extends Node
 
-# Each base deals 10 damage to adjacent enemy units.
 const BASE_DAMAGE = 10
 
 
-# Check if a unit is directly beside a base.
-# Only up, down, left, and right count.
-# Diagonal tiles do not count.
-func is_adjacent(
-	base_position: Vector2i,
-	unit_position: Vector2i
-) -> bool:
-
-	# Make sure the base is inside the battlefield
-	if not GridUtils.is_cell_inside(base_position):
+# true if the unit is right next to the base (no diagonal)
+func is_adjacent(base_position: Vector2i, unit_position: Vector2i) -> bool:
+	if not GridUtils.is_cell_inside(base_position) or not GridUtils.is_cell_inside(unit_position):
 		return false
-
-	# Make sure the unit is inside the battlefield
-	if not GridUtils.is_cell_inside(unit_position):
-		return false
-
-	# Calculate how far apart the two positions are
 	var difference = unit_position - base_position
-
-	# Check the four directions around the base
-	if difference == Vector2i(1, 0):
-		return true  # Right
-
-	if difference == Vector2i(-1, 0):
-		return true  # Left
-
-	if difference == Vector2i(0, 1):
-		return true  # Below
-
-	if difference == Vector2i(0, -1):
-		return true  # Above
-
-	# The unit is not directly beside the base.
-	return false
+	return abs(difference.x) + abs(difference.y) == 1
 
 
-# Calculate the damage dealt by a base.
-# base_position = position of the base
-# unit_position = position of the unit
-# is_enemy = whether the unit belongs to the opposing player
-func get_base_attack_damage(
-	base_position: Vector2i,
-	unit_position: Vector2i,
-	is_enemy: bool
-) -> int:
-
-	# Do not damage friendly units.
-	if not is_enemy:
-		return 0
-
-	# Do not damage units that aren't adjacent.
-	if not is_adjacent(base_position, unit_position):
-		return 0
-
-	# Deal 10 damage to an adjacent enemy.
-	return BASE_DAMAGE
+# damage the base does to this unit
+func get_base_attack_damage(base_position: Vector2i, unit_position: Vector2i, is_enemy: bool) -> int:
+	if is_enemy and is_adjacent(base_position, unit_position):
+		return BASE_DAMAGE
+	return 0
