@@ -1,8 +1,10 @@
 # Tiny War
 
-A small turn-based strategy game made in Godot for COMP214 Project Management at Saskatchewan Polytechnic. Two players share one computer, Humans against Monsters.
+A small turn-based strategy game made in Godot for COMP214 Project Management (Business Information System) at Saskatchewan Polytechnic. Two players share one computer, Humans against Monsters.
 
 Version 1.0.0
+
+**Play it in your browser:** https://noob-bis.github.io/tiny-war/
 
 ## How to play
 
@@ -14,6 +16,20 @@ Version 1.0.0
 - Each base has 60 HP and hits enemies that end their turn next to it.
 - Hold the flag zone in the middle at the start of your turn to get 40 coins and damage the enemy base by 15. If both players are inside, only a Tank can hold it.
 - Everything is played with the mouse.
+
+## Units
+
+| Unit   | HP | Attack | Move | Range | Cost |
+| ------ | -- | ------ | ---- | ----- | ---- |
+| Melee  | 50 | 25     | 2    | 1     | 100  |
+| Ranged | 35 | 25     | 2    | 3     | 120  |
+| Tank   | 70 | 20     | 2    | 1     | 150  |
+
+A strong attack does 1.5 times the damage, a weak one does 0.6 times. You can have up to 6 units.
+
+## Coins
+
+Each player starts with 200 coins and gets 60 every turn from their second turn. This goes up by 10 every 5 turns. A kill gives a quarter of that unit's cost.
 
 ## Run it
 
@@ -37,3 +53,12 @@ The scenes in `scenes/` that end in `Test` or `_test` are small tests. Open one,
 | Chakma Dev             | Programming Lead |
 | Christopher Toutsaint  | Media Lead       |
 | Thi Thuy Vi Nguyen     | Document Lead    |
+
+Sponsors: Michael Vance and Michael Barclay
+
+## Credits
+
+- Made with Godot Engine 4 (MIT licence)
+- Art: Tiny Swords and Tiny Swords (Enemy Pack) by Pixel Frog, https://pixelfrog-assets.itch.io/tiny-swords
+- Font: MedievalSharp by Wojciech Kalinowski (SIL Open Font License)
+- Music and sound effects: Pixabay
